@@ -22,206 +22,193 @@ img{max-width:100%}
 <link rel="canonical" href="https://kcifliku.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap">
 <style>
-/* Layout: engineering-drawing feel. Name with a dimension line, a project index like a drawing register,
-   then each project as a one-page datasheet: spec table left, write-up right, block diagram underneath. */
+/* VOICE: calm product showcase, confident and clean.
+   IDEA: a hardware maker's product page; each project presented like a launch, image first.
+   PICTURE: large rounded product images (renders, photos, block diagrams) opening every project.
+   COLOUR and TYPE: white and near-black, light grey cards, one deep-navy feature band; Outfit headlines, Manrope text.
+   LAYOUT: centred hero with pill buttons, then full-width rounded project cards, specs left and write-up right. */
 :root{
-  --paper:#F1F3F5;
-  --surface:#FFFFFF;
-  --ink:#141920;
-  --muted:#586270;
-  --rule:#D3D9E0;
-  --copper:#A24E28;
-  --copper-soft:#F1E2D8;
-  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
-  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
-  --s-1:.8125rem; --s0:1rem; --s1:1.1875rem; --s2:1.5rem; --s3:2.125rem; --s4:clamp(2.75rem,8vw,5.5rem);
-  --max:1120px;
+  --paper:#FFFFFF; --surface:#F4F4F6; --ink:#0B0B0C; --muted:#5E5E66; --rule:#E2E2E7;
+  --copper:#0B0B0C; --copper-soft:#E9E9EE; --band:#0E1A33; --live:#16A34A;
+  --f-display:"Outfit","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --s-1:.875rem; --s0:1rem; --s1:1.1875rem; --s2:clamp(1.75rem,3.2vw,2.5rem); --s3:clamp(2rem,4.4vw,3.25rem); --s4:clamp(3rem,9vw,6.5rem);
+  --max:1200px; --r-lg:28px; --r-md:18px;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --paper:#0E1217; --surface:#151B22; --ink:#E6E9ED; --muted:#98A2AF; --rule:#28303A;
-    --copper:#E3895A; --copper-soft:#36221A; color-scheme:dark;
+    --paper:#000000; --surface:#141416; --ink:#F5F5F7; --muted:#A1A1AA; --rule:#2A2A30;
+    --copper:#F5F5F7; --copper-soft:#26262C; --band:#0F1C3D; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#0E1217; --surface:#151B22; --ink:#E6E9ED; --muted:#98A2AF; --rule:#28303A;
-  --copper:#E3895A; --copper-soft:#36221A; color-scheme:dark;
+  --paper:#000000; --surface:#141416; --ink:#F5F5F7; --muted:#A1A1AA; --rule:#2A2A30;
+  --copper:#F5F5F7; --copper-soft:#26262C; --band:#0F1C3D; color-scheme:dark;
 }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; scroll-padding-top:72px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-body{
-  background:var(--paper); color:var(--ink);
-  font-family:var(--f-body); font-size:var(--s0); line-height:1.6;
-  -webkit-font-smoothing:antialiased;
-}
-a{color:inherit; text-decoration-color:var(--copper); text-underline-offset:3px}
-a:hover{color:var(--copper)}
-:focus-visible{outline:2px solid var(--copper); outline-offset:3px; border-radius:2px}
-.mono{font-family:var(--f-mono); font-variant-numeric:tabular-nums}
-.wrap{
-  max-width:var(--max); margin:0 auto;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));
-  padding-right:max(16px, env(safe-area-inset-right, 0px));
-}
-h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; line-height:1.05}
-.label{
-  font-family:var(--f-mono); font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted);
-}
+body{background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:var(--s0); line-height:1.6; -webkit-font-smoothing:antialiased; overflow-x:clip}
+a{color:inherit; text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--ink); outline-offset:3px; border-radius:6px}
+.mono{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--max); margin:0 auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0; line-height:1.05; letter-spacing:-.02em}
+.label{font-size:.8125rem; font-weight:600; color:var(--muted)}
+
+/* Buttons */
+.btns{display:flex; flex-wrap:wrap; gap:12px; justify-content:center}
+.btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 26px; border-radius:999px; font:700 .9375rem var(--f-body); text-decoration:none; border:1.5px solid var(--ink); transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--ink); color:var(--paper)}
+.btn.ghost{background:transparent; color:var(--ink)}
 
 /* Top bar */
-.bar{
-  position:sticky; top:env(safe-area-inset-top, 0px); z-index:10;
-  background:color-mix(in srgb, var(--paper) 88%, transparent);
-  backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--rule);
-}
-.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px; flex-wrap:wrap}
-.bar .mark{font-family:var(--f-display); font-weight:700; font-stretch:112%; letter-spacing:.01em; text-decoration:none}
-.bar nav{display:flex; gap:20px; flex-wrap:wrap}
-.bar nav a{font-family:var(--f-mono); font-size:var(--s-1); text-decoration:none; color:var(--muted)}
-.bar nav a:hover{color:var(--copper)}
+.bar{position:sticky; top:env(safe-area-inset-top, 0px); z-index:10; background:color-mix(in srgb, var(--paper) 86%, transparent); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:14px; flex-wrap:wrap}
+.bar .mark{font-family:var(--f-display); font-weight:700; font-size:1.125rem; text-decoration:none; letter-spacing:-.01em}
+.bar nav{display:flex; gap:22px; flex-wrap:wrap}
+.bar nav a{font-size:.875rem; font-weight:600; text-decoration:none; color:var(--ink)}
+.bar nav a:hover{text-decoration:underline}
 
 /* Hero */
-.hero .wrap{padding-block:72px 56px; display:grid; gap:28px}
-.hero h1{font-size:var(--s4); font-weight:800; font-stretch:118%; letter-spacing:-.02em}
-.dim{position:relative; max-width:760px; height:28px; margin-top:4px}
-.dim::before{content:""; position:absolute; left:0; right:0; top:13px; border-top:1px solid var(--copper)}
-.dim .end{position:absolute; top:6px; width:1px; height:16px; background:var(--copper)}
-.dim .end.l{left:0} .dim .end.r{right:0}
-.dim .end::after{content:""; position:absolute; top:4px; width:0; height:0; border-top:4px solid transparent; border-bottom:4px solid transparent}
-.dim .end.l::after{left:1px; border-right:7px solid var(--copper)}
-.dim .end.r::after{right:1px; border-left:7px solid var(--copper)}
-.dim span{
-  position:absolute; left:50%; top:4px; transform:translateX(-50%);
-  background:var(--paper); padding:0 10px; font-family:var(--f-mono); font-size:.75rem; color:var(--copper); white-space:nowrap;
-}
-.hero .lede{font-size:var(--s1); max-width:58ch; margin:0}
-.facts{display:flex; flex-wrap:wrap; gap:10px 28px; margin:0; padding:0; list-style:none}
-.facts li{display:grid; gap:2px}
-.facts strong{font-weight:500}
+.hero .wrap{padding-block:72px 40px; display:grid; gap:22px; justify-items:center; text-align:center}
+.hero h1{font-size:var(--s4); font-weight:700; letter-spacing:-.035em}
+.dim{display:none}
+.hero .lede{font-size:var(--s1); max-width:52ch; margin:0; color:var(--muted)}
+.facts{display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:6px 0 0; padding:0; list-style:none}
+.facts li{display:flex; gap:8px; align-items:baseline; background:var(--surface); border-radius:999px; padding:8px 16px; font-size:.875rem}
+.facts strong{font-weight:700}
+.hero-img{margin:28px auto 0; width:100%; max-width:var(--max); aspect-ratio:16/8; border-radius:var(--r-lg); overflow:hidden; background:var(--surface)}
+.hero-img img{display:block; width:100%; height:100%; object-fit:contain}
 
 /* Sections */
-section{border-top:1px solid var(--rule)}
-section > .wrap{padding-block:56px}
+section > .wrap{padding-block:64px}
 .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:28px}
-.sec-head h2{font-size:var(--s3); font-weight:700; font-stretch:105%}
+.sec-head h2{font-size:var(--s3); font-weight:700}
 
-/* Project register */
-.register{overflow-x:auto; border:1px solid var(--rule); background:var(--surface)}
+/* Project list */
+.register{overflow-x:auto; background:var(--surface); border-radius:var(--r-lg); padding:8px 8px}
 .register table{width:100%; border-collapse:collapse; min-width:560px}
-.register th,.register td{text-align:left; padding:12px 16px; border-bottom:1px solid var(--rule); vertical-align:top}
+.register th,.register td{text-align:left; padding:14px 20px; border-bottom:1px solid var(--rule); vertical-align:middle}
 .register tr:last-child td{border-bottom:0}
-.register th{font-family:var(--f-mono); font-weight:400; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
-.register td:first-child{font-family:var(--f-mono); font-size:var(--s-1); white-space:nowrap; color:var(--muted)}
-.register a{text-decoration:none; font-weight:600}
+.register th{font-weight:600; font-size:.8125rem; color:var(--muted)}
+.register td:first-child{font-size:var(--s-1); white-space:nowrap; color:var(--muted); font-variant-numeric:tabular-nums}
+.register a{text-decoration:none; font-weight:700}
+.register a:hover{text-decoration:underline}
 .register td:last-child{color:var(--muted); font-size:var(--s-1)}
 
-/* Project datasheets */
-.projects{display:grid; gap:40px; margin-top:40px}
-.proj{background:var(--surface); border:1px solid var(--rule); scroll-margin-top:80px}
-.proj-head{padding:24px 24px 20px; border-bottom:1px solid var(--rule); display:grid; gap:8px}
-.proj-head .row{display:flex; gap:12px 20px; flex-wrap:wrap; align-items:center}
-.proj-head h3{font-size:var(--s2); font-weight:700; font-stretch:104%}
-.tag{font-family:var(--f-mono); font-size:.75rem; padding:2px 8px; background:var(--copper-soft); color:var(--copper)}
+/* Project cards */
+.projects{display:grid; gap:28px; margin-top:40px}
+.proj{background:var(--surface); border-radius:var(--r-lg); overflow:hidden; scroll-margin-top:80px; color:var(--ink)}
+.proj-head{padding:36px 36px 24px; display:grid; gap:10px}
+.proj-head .row{display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center}
+.proj-head h3{font-size:var(--s2); font-weight:700}
+.tag{display:inline-flex; align-items:center; gap:6px; font-size:.75rem; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--paper); color:var(--ink)}
+.tag.wip{background:var(--ink); color:var(--paper)}
+.tag.wip::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--live)}
 .tools{margin:0; color:var(--muted); font-size:var(--s-1)}
-.proj-body{display:grid; grid-template-columns:minmax(0,320px) minmax(0,1fr)}
-.specs{margin:0; border-right:1px solid var(--rule)}
-.specs div{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:12px; padding:10px 24px; border-bottom:1px solid var(--rule)}
+.cover{margin:0 36px; border-radius:var(--r-md); overflow:hidden; aspect-ratio:16/7; background:var(--paper)}
+.cover img{display:block; width:100%; height:100%; object-fit:cover}
+.cover.fit img{object-fit:contain; padding:12px; background:#fff}
+.proj-body{display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:0 36px; padding:28px 36px 8px}
+.specs{margin:0; align-self:start; background:var(--paper); border-radius:var(--r-md); padding:6px 20px}
+.specs div{display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr); gap:12px; padding:11px 0; border-bottom:1px solid var(--rule)}
 .specs div:last-child{border-bottom:0}
-.specs dt{font-family:var(--f-mono); font-size:.75rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding-top:2px}
-.specs dd{margin:0; font-family:var(--f-mono); font-size:var(--s-1); font-variant-numeric:tabular-nums}
-.desc{padding:20px 24px 24px; min-width:0}
-.desc p{margin:0 0 12px; max-width:65ch}
-.desc ul{margin:0; padding-left:1.1em; display:grid; gap:8px; max-width:65ch}
-.desc li::marker{color:var(--copper)}
+.specs dt{font-size:.8125rem; font-weight:600; color:var(--muted)}
+.specs dd{margin:0; font-size:.875rem; font-weight:700; font-variant-numeric:tabular-nums}
+.desc{min-width:0}
+.desc p{margin:0 0 14px; max-width:68ch}
+.desc ul{margin:0; padding-left:1.1em; display:grid; gap:10px; max-width:68ch}
+.desc li::marker{color:var(--muted)}
+.desc ul ul{margin-top:8px; gap:6px}
 
-/* Block diagram strip */
-.chain{border-top:1px solid var(--rule); padding:16px 24px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 6px}
-.chain .label{margin-right:10px}
-.blk{font-family:var(--f-mono); font-size:.8125rem; border:1px solid var(--ink); padding:4px 10px; background:var(--paper); white-space:nowrap}
-.blk.hot{border-color:var(--copper); color:var(--copper)}
-.arr{color:var(--copper); font-family:var(--f-mono); font-size:.8125rem; padding:0 2px}
+/* Signal-chain pills */
+.chain{padding:24px 36px 8px; display:flex; flex-wrap:wrap; align-items:center; gap:8px 6px}
+.chain .label{margin-right:8px; min-width:72px}
+.blk{font-size:.8125rem; font-weight:700; padding:6px 14px; border-radius:999px; background:var(--paper); white-space:nowrap}
+.blk.hot{background:var(--ink); color:var(--paper)}
+.arr{color:var(--muted); font-size:.875rem; padding:0 2px}
 .chain .br{flex-basis:100%; height:0}
 
-/* Experience */
-.roles{display:grid; gap:0; border-top:1px solid var(--rule)}
-.role{display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:24px; padding-block:24px; border-bottom:1px solid var(--rule)}
-.role h3{font-size:var(--s1); font-weight:700; font-stretch:104%; margin-bottom:4px}
-.role .org{color:var(--muted); margin:0 0 10px}
-.role ul{margin:0; padding-left:1.1em; display:grid; gap:6px; max-width:65ch}
-.role li::marker{color:var(--copper)}
-
-/* Skills */
-.skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:28px}
-.skills h3{font-family:var(--f-mono); font-weight:400; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:10px}
-.skills ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px}
-.skills li{font-size:var(--s-1); border:1px solid var(--rule); background:var(--surface); padding:3px 10px}
-.course{margin-top:32px; color:var(--muted); max-width:80ch; font-size:var(--s-1)}
-
-/* Contact */
-.contact .wrap{display:grid; gap:20px}
-.contact h2{font-size:var(--s3); font-weight:700; font-stretch:105%}
-.contact-row{display:flex; flex-wrap:wrap; gap:12px 32px; align-items:center}
-.email{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
-.email code{font-family:var(--f-mono); font-size:var(--s1); user-select:all; word-break:break-all}
-button.copy{
-  font:500 var(--s-1) var(--f-mono); color:var(--ink); background:var(--surface);
-  border:1px solid var(--ink); padding:6px 12px; cursor:pointer;
-}
-button.copy:hover{border-color:var(--copper); color:var(--copper)}
-footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); border-top:1px solid var(--rule)}
-
-
-.flight{border-top:1px solid var(--rule); padding:16px 24px 20px; display:grid; gap:10px}
-.flight video{display:block; width:100%; max-width:100%; height:auto; aspect-ratio:832/464; background:var(--ink); border:1px solid var(--rule)}
-.flight .cap{margin:0; font-size:.75rem; color:var(--muted)}
-.readout{border-top:1px solid var(--rule); padding:14px 24px; display:flex; flex-wrap:wrap; gap:10px 28px; align-items:baseline}
+/* Inner blocks */
+.flight,.readout,.bode,.gallery-wrap{padding:24px 36px 8px; display:grid; gap:12px}
+.gallery-wrap:last-child{padding-bottom:36px}
+.flight video{display:block; width:100%; height:auto; aspect-ratio:832/464; background:#000; border-radius:var(--r-md)}
+.flight .cap{margin:0; font-size:.8125rem; color:var(--muted)}
+.readout{display:flex; flex-wrap:wrap; gap:12px 32px; align-items:baseline}
 .readout .label{flex-basis:100%}
-.rd{display:grid; gap:2px}
-.rd span{font-family:var(--f-mono); font-size:.6875rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.rd b{font-family:var(--f-mono); font-weight:500; font-size:var(--s1); font-variant-numeric:tabular-nums; color:var(--copper)}
-.bode{border-top:1px solid var(--rule); padding:16px 24px 18px; display:grid; gap:10px}
-.bode svg{display:block; width:100%; max-width:640px; height:auto}
+.rd{display:grid; gap:2px; background:var(--paper); border-radius:var(--r-md); padding:12px 18px}
+.rd span{font-size:.75rem; font-weight:600; color:var(--muted)}
+.rd b{font-family:var(--f-display); font-weight:600; font-size:1.5rem; font-variant-numeric:tabular-nums}
+.bode svg{display:block; width:100%; max-width:640px; height:auto; background:var(--paper); border-radius:var(--r-md)}
 .bode .g{stroke:var(--rule); stroke-width:1}
-.bode .t{font-family:var(--f-mono); font-size:11px; fill:var(--muted)}
-.bode .acc{fill:var(--copper)}
-.bode .m{stroke:var(--copper); stroke-width:1; stroke-dasharray:4 4}
+.bode .t{font-family:var(--f-body); font-size:11px; fill:var(--muted)}
+.bode .acc{fill:var(--ink); font-weight:700}
+.bode .m{stroke:var(--ink); stroke-width:1; stroke-dasharray:4 4}
 .bode .band{fill:var(--copper-soft)}
-.bode .curve{fill:none; stroke:var(--ink); stroke-width:2}
-.bode .pt{fill:var(--copper)}
-.tag.wip{background:transparent; border:1px solid var(--copper); display:inline-flex; align-items:center; gap:6px}
-.tag.wip::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--copper)}
-.next{border-top:1px solid var(--rule); padding:16px 24px; display:grid; gap:10px; background:var(--copper-soft)}
+.bode .curve{fill:none; stroke:var(--ink); stroke-width:2.5}
+.bode .pt{fill:var(--ink)}
+.next{margin:24px 36px 0; padding:20px 24px; display:grid; gap:10px; background:var(--paper); border-radius:var(--r-md)}
 .next ol{margin:0; padding-left:1.3em; display:grid; gap:8px; max-width:75ch}
-.next li::marker{color:var(--copper); font-family:var(--f-mono)}
-.next b{font-weight:600}
-/* Build gallery */
-.gallery-wrap{border-top:1px solid var(--rule); padding:16px 24px 24px; display:grid; gap:12px}
-.gallery{columns:3 220px; column-gap:12px}
-.gallery figure{margin:0 0 12px; break-inside:avoid; display:grid; gap:6px}
-.ph{display:block; width:100%; padding:0; border:1px solid var(--rule); background:var(--paper); cursor:zoom-in}
-.ph img{display:block; width:100%; height:auto}
-.ph:hover{border-color:var(--copper)}
-.gallery figcaption{font-size:.75rem; color:var(--muted); line-height:1.45}
-.lb{position:fixed; inset:0; z-index:50; background:color-mix(in srgb, var(--paper) 94%, transparent);
-  display:grid; place-items:center; gap:10px; align-content:center;
+.next b{font-weight:700}
+
+/* Galleries */
+.gallery{columns:3 220px; column-gap:14px}
+.gallery figure{margin:0 0 14px; break-inside:avoid; display:grid; gap:8px}
+.ph{display:block; width:100%; padding:0; border:0; border-radius:14px; overflow:hidden; background:var(--paper); cursor:zoom-in}
+.ph img{display:block; width:100%; height:auto; transition:transform .3s ease}
+.ph:hover img{transform:scale(1.02)}
+.gallery figcaption{font-size:.8125rem; color:var(--muted); line-height:1.45}
+
+/* Featured band: Stella II */
+#stella{--surface:var(--band); --ink:#F5F7FB; --muted:#AEB8D0; --rule:rgba(255,255,255,.12); --paper:rgba(255,255,255,.07); --copper-soft:rgba(255,255,255,.1); color:var(--ink)}
+#stella .tag.wip,#stella .blk.hot{color:var(--band)}
+#stella .cover{background:#fff}
+
+/* Experience, skills, contact */
+.roles{display:grid; gap:14px}
+.role{display:grid; grid-template-columns:minmax(0,220px) minmax(0,1fr); gap:24px; padding:28px 32px; background:var(--surface); border-radius:var(--r-lg)}
+.role h3{font-size:1.375rem; font-weight:700; margin-bottom:4px}
+.role .org{color:var(--muted); margin:0 0 10px}
+.role ul{margin:0; padding-left:1.1em; display:grid; gap:6px; max-width:68ch}
+.skills{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:16px}
+.skills > div{background:var(--surface); border-radius:var(--r-lg); padding:24px}
+.skills h3{font-family:var(--f-body); font-size:.875rem; font-weight:700; letter-spacing:0; margin-bottom:12px}
+.skills ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px}
+.skills li{font-size:.8125rem; font-weight:600; background:var(--paper); border-radius:999px; padding:5px 12px}
+.course{margin-top:24px; color:var(--muted); max-width:80ch; font-size:var(--s-1)}
+.contact .wrap{display:grid; gap:22px; justify-items:center; text-align:center; background:var(--surface); border-radius:var(--r-lg); padding-block:56px; margin-bottom:48px}
+.contact h2{font-size:var(--s3); font-weight:700}
+.contact-row{display:flex; flex-wrap:wrap; gap:14px 28px; align-items:center; justify-content:center}
+.email{display:flex; align-items:center; gap:12px; flex-wrap:wrap; justify-content:center}
+.email code{font-family:var(--f-body); font-weight:700; font-size:var(--s1); user-select:all; word-break:break-all}
+button.copy{min-height:44px; font:700 .875rem var(--f-body); color:var(--paper); background:var(--ink); border:0; border-radius:999px; padding:0 22px; cursor:pointer}
+.contact-row > a{display:inline-flex; align-items:center; min-height:44px; padding:0 22px; border-radius:999px; border:1.5px solid var(--ink); font-weight:700; text-decoration:none}
+footer .wrap{padding-block:28px; color:var(--muted); font-size:var(--s-1); text-align:center}
+
+/* Lightbox */
+.lb{position:fixed; inset:0; z-index:50; background:color-mix(in srgb, var(--paper) 95%, transparent); display:grid; place-items:center; gap:12px; align-content:center;
   padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
-.lb img{max-width:100%; max-height:80vh; width:auto; height:auto; border:1px solid var(--rule)}
+.lb img{max-width:100%; max-height:80vh; width:auto; height:auto; border-radius:14px}
 .lb p{margin:0; font-size:var(--s-1); color:var(--muted); text-align:center; max-width:60ch}
-.lb button{font:500 var(--s-1) var(--f-mono); color:var(--ink); background:var(--surface); border:1px solid var(--ink); padding:6px 12px; cursor:pointer}
-@media (max-width:760px){.gallery-wrap,.flight,.readout,.bode,.next{padding-left:16px; padding-right:16px}}
+.lb button{min-height:44px; font:700 .875rem var(--f-body); color:var(--paper); background:var(--ink); border:0; border-radius:999px; padding:0 22px; cursor:pointer}
+
 @media (max-width:760px){
-  .proj-body{grid-template-columns:1fr}
-  .specs{border-right:0; border-bottom:1px solid var(--rule)}
-  .role{grid-template-columns:1fr; gap:8px}
-  .hero .wrap{padding-block:48px 40px}
-  .proj-head,.desc,.chain{padding-left:16px; padding-right:16px}
-  .specs div{padding-left:16px; padding-right:16px}
+  .proj-head{padding:24px 20px 18px}
+  .cover{margin:0 16px; aspect-ratio:16/10}
+  .proj-body{grid-template-columns:1fr; gap:20px; padding:20px 16px 4px}
+  .chain,.flight,.readout,.bode,.gallery-wrap{padding-left:16px; padding-right:16px}
+  .next{margin-left:16px; margin-right:16px}
+  .role{grid-template-columns:1fr; gap:8px; padding:22px 20px}
+  .hero .wrap{padding-block:48px 24px}
+  .hero-img{aspect-ratio:4/3}
+  .contact .wrap{border-radius:20px}
 }
 </style>
 </head>
@@ -246,12 +233,14 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
       <h1>Klevi Cifliku</h1>
       <div class="dim" aria-hidden="true"><i class="end l"></i><span>B.S.E.E. · SEP 2023 — MAY 2027</span><i class="end r"></i></div>
       <p class="lede">I design power electronics and PCBs, build drones for research, and draw industrial control systems. This page collects the hardware I've designed, tested, and flown.</p>
+      <div class="btns"><a class="btn primary" href="#projects">View projects</a><a class="btn ghost" href="#contact">Get in touch</a></div>
       <ul class="facts">
         <li><span class="label">Focus</span><strong>Power · PCB · Controls</strong></li>
         <li><span class="label">GPA</span><strong class="mono">3.9</strong></li>
         <li><span class="label">Now</span><strong>Automation intern, AAK USA</strong></li>
         <li><span class="label">Based in</span><strong>New Jersey</strong></li>
       </ul>
+      <div class="hero-img"><img src="img/sc-3d-top.jpg" width="1363" height="1224" alt="3D render of the solar charge controller board"></div>
     </div>
   </div>
 
@@ -266,7 +255,7 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
         <table>
           <thead><tr><th>Date</th><th>Project</th><th>Focus</th></tr></thead>
           <tbody>
-            <tr><td>Fall 2026 — now</td><td><a href="#stella">RockSat Stella II Motor Control Board</a> <span class="tag wip">In progress</span></td><td>Power · BLDC motor control</td></tr>
+            <tr><td>Fall 2026 — now</td><td><a href="#stella">RockSat Stella II Motor Control Board</a> <span class="tag wip">In progress</span></td><td>Power · FOC motor control</td></tr>
             <tr><td>2025 — now</td><td><a href="#drone">Autonomous Data-Collection Drone</a></td><td>Research · power &amp; propulsion</td></tr>
             <tr><td>May 2026</td><td><a href="#rocksat">NASA RockSat Langmuir Probe Payload</a></td><td>Power integrity · analog front end</td></tr>
             <tr><td>Apr 2026</td><td><a href="#solar">12 V / 10 A Solar Charge Controller</a></td><td>DC/DC design · embedded</td></tr>
@@ -280,10 +269,11 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
 
         <article class="proj" id="stella">
           <div class="proj-head">
-            <div class="row"><span class="label">Fall 2026 — present</span><span class="tag wip">In progress</span><span class="tag">NASA · Team</span></div>
+            <div class="row"><span class="label">Fall 2026 — present · Rev 2.0</span><span class="tag wip">In progress</span><span class="tag">NASA · Team</span></div>
             <h3>RockSat Stella II: CUBE Motor Control Board</h3>
-            <p class="tools">NJIT RockSat · Altium Designer · Power electronics · BLDC motor control · Board design</p>
+            <p class="tools">NJIT RockSat · Altium Designer · Power electronics · FOC motor control · Board design</p>
           </div>
+          <div class="cover fit"><img src="img/rs27v2-fbd.png" alt="Block diagram of the CUBE power and motor board" loading="lazy"></div>
           <div class="proj-body">
             <dl class="specs">
               <div><dt>Mission</dt><dd>NASA sounding rocket, Wallops</dd></div>
@@ -294,44 +284,73 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
               <div><dt>UVLO</dt><dd>On 9.0 V / off 8.2 V</dd></div>
               <div><dt>5 V rail</dt><dd>LM5164 buck, 396 kHz</dd></div>
               <div><dt>3.3 V rail</dt><dd>TLV75533 LDO</dd></div>
-              <div><dt>Motors</dt><dd>3 × Maxon XFL 22S BLDC</dd></div>
-              <div><dt>Drivers</dt><dd>3 × Maxon ESCON2 Nano, 4 A fused</dd></div>
+              <div><dt>Motors</dt><dd>3 × maxon ECX FLAT 22 S BLDC with Hall sensors</dd></div>
+              <div><dt>Motor control</dt><dd>3 × TMC4671 hardware FOC controllers</dd></div>
+              <div><dt>Power stage</dt><dd>3 × DRV8316CT, 4 A fused per channel</dd></div>
+              <div><dt>Current sense</dt><dd>10 mΩ inline shunts + INA240A1</dd></div>
               <div><dt>Telemetry</dt><dd>ADS7828 12-bit ADC, TCA9535 I/O</dd></div>
-              <div><dt>Status</dt><dd>Schematic, PDR stage</dd></div>
+              <div><dt>Status</dt><dd>Schematic complete, CDR stage</dd></div>
             </dl>
             <div class="desc">
               <p>Stella II is this year's NJIT RockSat mission. A stationary payload called HUB ejects a 1U CubeSat, CUBE, during flight. Once free, CUBE detumbles and aligns itself with Earth's magnetic field using three reaction wheels, while an IMU and two magnetometer booms record data.</p>
-              <p>I'm designing CUBE's power and motor control board. It takes the battery, powers the three reaction-wheel motor drivers, and carries the control and telemetry signals between the flight computer and the motors.</p>
+              <p>I'm designing CUBE's power and motor control board. It takes the battery, makes the board's power rails, and drives all three reaction-wheel motors directly. Each wheel has its own field-oriented controller, power stage and current sensing on the board.</p>
+              <p>The first version used three off-the-shelf maxon ESCON2 Nano drivers on separate carrier boards, but those didn't fit inside CUBE's 95 × 95 mm cross-section. So I redesigned the board to put the motor control itself on the PCB: three identical motor channels, each built from a dedicated FOC controller and a three-phase driver with integrated MOSFETs.</p>
               <ul>
                 <li>Power entry: an XT30 battery connector, a 20 A fuse, and a reverse-polarity P-MOSFET that also lets braking energy flow back into the battery. TVS diodes clamp transients, and a TPS259824 eFuse limits current to 8.1 A with a fast trip and auto-retry.</li>
                 <li>Flight safety: a separation-switch connector enables the board only after CUBE leaves HUB, and a SAFE jumper holds CUBE off on the ground until it's removed before flight. Undervoltage lockout turns the board on at 9.0 V and off at 8.2 V to protect the pack.</li>
-                <li>Rails: an LM5164 buck at 396 kHz with Type-3 ripple injection makes 5 V, and a TLV75533 LDO makes 3.3 V for the board's logic.</li>
-                <li>Motor channels: each of the three channels has a 4 A fuse and bulk capacitor feeding a Maxon ESCON2 Nano driver on an off-board carrier. The control lines have ESD protection and series resistors, and a pull-down keeps each driver off until the flight computer enables it.</li>
-                <li>Control and telemetry: a TCA9535 I/O expander sets enable and direction and reads each driver's ready flag. An ADS7828 12-bit ADC reads motor speed and current, battery voltage and eFuse current through RC filters. PWM speed set-points come straight from the Teensy 4.1 flight computer over the board-to-board connector.</li>
+                <li>Rails: an LM5164 buck at 396 kHz with Type-3 ripple injection makes 5 V, and a TLV75533 LDO makes 3.3 V for the board's logic. Ferrite-filtered 5 V branches keep switching noise out of the current-sense amplifiers and Hall sensors.</li>
+                <li>Motor channels: each of the three channels has a 4 A fuse and bulk capacitors feeding a DRV8316CT three-phase driver with integrated MOSFETs.
+                  <ul>
+                    <li>The driver is configured by pins, not software: 6x PWM mode, 16 A latched overcurrent protection, and a controlled slew rate.</li>
+                    <li>Pull-downs keep each driver asleep and disabled until the flight computer enables it.</li>
+                  </ul>
+                </li>
+                <li>Field-oriented control: a TMC4671 per wheel runs the current, velocity and position control loops in hardware, reading the motor's Hall sensors directly. A shared 25 MHz MEMS oscillator clocks all three controllers, which offloads the motor maths from the flight computer.</li>
+                <li>Current sensing: 10 mΩ shunts sit inline in two motor phases. An INA240A1 amplifier on each one rejects PWM switching noise and centres the signal at 2.5 V, which matches the TMC4671's ADC input window.</li>
+                <li>Control and telemetry:
+                  <ul>
+                    <li>The Teensy 4.0 flight computer commands each wheel over SPI, with one chip select per controller.</li>
+                    <li>A TCA9535 I/O expander handles driver enable, sleep and controller reset, and it flags driver faults back to the Teensy through an interrupt line.</li>
+                    <li>An ADS7828 12-bit ADC reads battery voltage and current.</li>
+                    <li>Everything passes through a single board-to-board connector.</li>
+                  </ul>
+                </li>
               </ul>
             </div>
           </div>
-          <div class="next" aria-label="Planned changes for the next revision">
-            <span class="label">In progress · next revision</span>
+          <div class="next" aria-label="Design changes and their status">
+            <span class="label">In progress · revision status</span>
             <ol>
-              <li><b>Sep switch bypass.</b> Add a second connector on the separation switch so the board can be powered with the switch bypassed for simulations and ground tests.</li>
-              <li><b>I²C to SPI.</b> Move the control interface between the flight computer and the board from I²C to SPI.</li>
+              <li><b>I²C to SPI: done in rev 2.0.</b> Motor control now runs over SPI between the Teensy and the three TMC4671 controllers, with I²C kept only for the slower telemetry parts.</li>
+              <li><b>Sep switch bypass: planned.</b> Add a second connector on the separation switch so the board can be powered with the switch bypassed for simulations and ground tests.</li>
             </ol>
           </div>
-          <div class="chain" aria-label="Power path, control and auxiliary rails">
+          <div class="chain" aria-label="Power path, motor control, telemetry and auxiliary rails">
             <span class="label">Power</span>
             <span class="blk">3S Li-ion</span><span class="arr">→</span>
             <span class="blk">20 A fuse + PFET</span><span class="arr">→</span>
             <span class="blk">eFuse 8.1 A</span><span class="arr">→</span>
             <span class="blk">3 × 4 A fuse</span><span class="arr">→</span>
-            <span class="blk">ESCON2 Nano</span><span class="arr">→</span>
+            <span class="blk">DRV8316 × 3</span><span class="arr">→</span>
+            <span class="blk">10 mΩ shunts</span><span class="arr">→</span>
             <span class="blk hot">Reaction wheels</span>
             <span class="br"></span>
             <span class="label">Control</span>
-            <span class="blk">Teensy 4.1</span><span class="arr">→</span>
-            <span class="blk">I²C → SPI (next rev)</span><span class="arr">→</span>
-            <span class="blk">I/O expander · ADC</span><span class="arr">→</span>
-            <span class="blk">Drivers</span>
+            <span class="blk">Teensy 4.0</span><span class="arr">→</span>
+            <span class="blk">SPI</span><span class="arr">→</span>
+            <span class="blk">TMC4671 FOC × 3</span><span class="arr">→</span>
+            <span class="blk">6× PWM</span><span class="arr">→</span>
+            <span class="blk">DRV8316</span>
+            <span class="br"></span>
+            <span class="label">Feedback</span>
+            <span class="blk">INA240 phase current</span><span class="arr">+</span>
+            <span class="blk">Hall sensors</span><span class="arr">→</span>
+            <span class="blk">TMC4671</span>
+            <span class="br"></span>
+            <span class="label">Telemetry</span>
+            <span class="blk">Teensy 4.0</span><span class="arr">→</span>
+            <span class="blk">I²C</span><span class="arr">→</span>
+            <span class="blk">I/O expander · ADC</span>
             <span class="br"></span>
             <span class="label">Aux</span>
             <span class="blk">LM5164</span><span class="arr">→</span>
@@ -340,21 +359,21 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
             <span class="blk">3.3 V</span>
           </div>
           <div class="gallery-wrap">
-            <span class="label">Schematics · 6 sheets</span>
+            <span class="label">Schematics · rev 2.0 · 6 sheets</span>
             <div class="gallery">
-              <figure><button type="button" class="ph"><img src="img/rs27-sch-top.png" width="1501" height="1365" loading="lazy" alt="Top-level hierarchical schematic of the CUBE power and motor board"></button><figcaption>Top level: five hierarchical sheets.</figcaption></figure>
-              <figure><button type="button" class="ph"><img src="img/rs27-sch-power-entry.png" width="2400" height="1855" loading="lazy" alt="Power entry schematic with fuse, reverse-polarity MOSFET, eFuse, separation switch and SAFE jumper"></button><figcaption>01 Power entry: fuse, reverse-polarity PFET, TVS, eFuse, sep switch and SAFE jumper.</figcaption></figure>
-              <figure><button type="button" class="ph"><img src="img/rs27-sch-rails.png" width="2400" height="1855" loading="lazy" alt="Rails schematic with LM5164 5 V buck and TLV75533 3.3 V LDO"></button><figcaption>02 Rails: LM5164 5 V buck and TLV75533 3.3 V LDO.</figcaption></figure>
-              <figure><button type="button" class="ph"><img src="img/rs27-sch-motor-channels.png" width="2170" height="2400" loading="lazy" alt="Three motor channels, each with a 4 A fuse, bulk capacitor, ESD protection and driver connectors"></button><figcaption>03 Motor channels: three fused driver feeds with ESD-protected control lines.</figcaption></figure>
-              <figure><button type="button" class="ph"><img src="img/rs27-sch-ctrl-telemetry.png" width="2400" height="1855" loading="lazy" alt="Control and telemetry schematic with TCA9535 I/O expander and ADS7828 ADC"></button><figcaption>04 Control and telemetry: I/O expander and 8-channel 12-bit ADC.</figcaption></figure>
-              <figure><button type="button" class="ph"><img src="img/rs27-sch-mcu-interface.png" width="2400" height="1855" loading="lazy" alt="MCU interface schematic with ERM8 board-to-board connector"></button><figcaption>05 MCU interface: board-to-board link to the flight computer.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-sch-top.png" width="2279" height="2346" loading="lazy" alt="Top-level hierarchical schematic, revision 2.0"></button><figcaption>Top level: power entry, rails, control and telemetry, interface, and three motor channels.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-sch-power-entry.png" width="2400" height="1855" loading="lazy" alt="Power entry schematic with main fuse, reverse-polarity protection, eFuse, separation switch and SAFE jumper"></button><figcaption>01 Power entry: fuse, reverse-polarity PFET, eFuse, sep switch and SAFE jumper.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-sch-rails.png" width="2400" height="1855" loading="lazy" alt="Rails schematic with LM5164 5 V buck and TLV75533 3.3 V LDO"></button><figcaption>02 Rails: LM5164 5 V buck and TLV75533 3.3 V LDO.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-sch-motor-channel.png" width="3200" height="2473" loading="lazy" alt="Motor channel schematic with DRV8316 power stage, INA240 current sensing, TMC4671 FOC controller and motor connectors"></button><figcaption>03 Motor channel (one of three identical): DRV8316 power stage, INA240 current sense, TMC4671 FOC controller.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-sch-ctrl-telemetry.png" width="2400" height="1855" loading="lazy" alt="Control and telemetry schematic with TCA9535 I/O expander, ADS7828 ADC and 25 MHz oscillator"></button><figcaption>04 Control and telemetry: I/O expander, housekeeping ADC, I²C pull-ups and the shared 25 MHz clock.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-sch-mcu-interface.png" width="1518" height="918" loading="lazy" alt="MCU interface connector with SPI, I²C and chip selects"></button><figcaption>05 MCU interface: one board-to-board connector carries switched battery power, SPI with three chip selects, I²C and the fault interrupt.</figcaption></figure>
             </div>
           </div>
           <div class="gallery-wrap">
-            <span class="label">Board &amp; mission context · from the PDR</span>
+            <span class="label">Block diagram &amp; mission context</span>
             <div class="gallery">
-              <figure><button type="button" class="ph"><img src="img/rs27-fbd.png" width="1270" height="923" loading="lazy" alt="Functional block diagram of the CUBE power and motor board"></button><figcaption>Functional block diagram of the board, from the PDR.</figcaption></figure>
-              <figure><button type="button" class="ph"><img src="img/rs27-board-3d.jpg" width="540" height="585" loading="lazy" alt="Early 3D render of the CUBE power and motor board"></button><figcaption>Early 3D render of the board.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27v2-fbd.png" width="2400" height="1588" loading="lazy" alt="Functional block diagram of the CUBE power and motor board, revision 2.0"></button><figcaption>Functional block diagram, rev 2.0.</figcaption></figure>
+              <figure><button type="button" class="ph"><img src="img/rs27-board-3d.jpg" width="540" height="585" loading="lazy" alt="Early 3D render of the CUBE power and motor board"></button><figcaption>Early 3D render of the board (rev 1, from the PDR).</figcaption></figure>
               <figure><button type="button" class="ph"><img src="img/rs27-adcs-stack.jpg" width="1800" height="682" loading="lazy" alt="CAD render of the CUBE avionics stack with three reaction wheels"></button><figcaption>CUBE avionics stack and reaction wheels (team CAD).</figcaption></figure>
               <figure><button type="button" class="ph"><img src="img/rs27-cube-exploded.jpg" width="1800" height="1113" loading="lazy" alt="Exploded view of CUBE showing chassis, boards, reaction wheels, battery and magnetometer booms"></button><figcaption>Exploded view of CUBE (team CAD).</figcaption></figure>
               <figure><button type="button" class="ph"><img src="img/rs27-conops.png" width="1800" height="798" loading="lazy" alt="Concept of operations timeline from launch to splashdown"></button><figcaption>Concept of operations: CUBE ejects at T+85 s and aligns to the magnetic field by T+140 s.</figcaption></figure>
@@ -368,6 +387,7 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
             <h3>Autonomous Data-Collection Drone</h3>
             <p class="tools">NJIT Networking Research Laboratory · Creo Parametric · eCalc · Flight testing</p>
           </div>
+          <div class="cover"><img src="img/drone-assembled.jpg" alt="Assembled quadcopter on the lab bench" loading="lazy"></div>
           <div class="proj-body">
             <dl class="specs">
               <div><dt>Role</dt><dd>Research assistant</dd></div>
@@ -433,6 +453,7 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
             <h3>NASA RockSat Langmuir Probe Payload</h3>
             <p class="tools">NJIT RockSat team · Altium Designer · Power &amp; RF electronics · PCB test and validation</p>
           </div>
+          <div class="cover"><img src="img/rs-overwatch-bench.jpg" alt="RockSat payload board under test on the bench" loading="lazy"></div>
           <div class="proj-body">
             <dl class="specs">
               <div><dt>Flight</dt><dd>Suborbital research flight</dd></div>
@@ -502,6 +523,7 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
             <h3>12 V / 10 A Solar Charge Controller</h3>
             <p class="tools">Altium Designer · Power electronics · Embedded systems · PCB design</p>
           </div>
+          <div class="cover"><img src="img/sc-pcb-layout.jpg" alt="PCB layout of the solar charge controller" loading="lazy"></div>
           <div class="proj-body">
             <dl class="specs">
               <div><dt>Rating</dt><dd>12 V / 10 A</dd></div>
@@ -614,6 +636,7 @@ footer .wrap{padding-block:24px; color:var(--muted); font-size:var(--s-1); borde
             <h3>Multistage Voice Modulator</h3>
             <p class="tools">MATLAB · Multisim · LM358 · LM386 · LM311 · ESP32 · Breadboard prototyping</p>
           </div>
+          <div class="cover"><img src="img/vm-breadboard.jpg" alt="Breadboard build of the voice modulator" loading="lazy"></div>
           <div class="proj-body">
             <dl class="specs">
               <div><dt>Input</dt><dd>Electret microphone</dd></div>
